@@ -1,0 +1,10 @@
+import {readFile} from 'node:fs/promises';
+const path=process.argv[2];
+if(!path) throw new Error('usage: npm run validate:wav -- file.wav');
+const b=await readFile(path);
+if(b.length<48 || b.toString('ascii',0,4)!=='RIFF' || b.toString('ascii',8,12)!=='WAVE') throw new Error('invalid RIFF/WAVE');
+const channels=b.readUInt16LE(22), rate=b.readUInt32LE(24), bits=b.readUInt16LE(34), declared=b.readUInt32LE(40);
+if(channels!==2 || rate!==44100 || bits!==16 || declared!==b.length-44) throw new Error(`invalid format channels=${channels} rate=${rate} bits=${bits} data=${declared}`);
+let active=0; for(let i=44;i<b.length;i+=2) if(Math.abs(b.readInt16LE(i))>64) active++;
+if(active<1000) throw new Error('audio is effectively silent');
+console.log(`valid stereo PCM WAV: ${b.length} bytes, ${rate} Hz, ${active} active samples`);

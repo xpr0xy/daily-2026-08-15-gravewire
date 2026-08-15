@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <title>GRAVEWIRE — bassline cutter</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-product="gravewire">
+  <header>
+    <a class="brand" href="./" aria-label="Gravewire home">GRAVEWIRE<span>/01</span></a>
+    <p>monophonic bassline cutter</p>
+    <div class="transport">
+      <button id="play" class="play">▶ PLAY</button>
+      <button id="stop">■</button>
+      <span id="status" aria-live="polite">READY</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Bass sequence editor">
+      <div class="stage-head">
+        <div><span class="eyebrow">DIRECT SEQUENCE</span><h1>draw the pressure.</h1></div>
+        <div class="readout"><b id="root-readout">F MINOR</b><span id="tempo-readout">138 BPM · 58% SWING</span></div>
+      </div>
+      <div class="matrix-shell">
+        <div class="degree-labels" aria-hidden="true"><span>VII</span><span>VI</span><span>V</span><span>IV</span><span>III</span><span>II</span><span>I</span></div>
+        <div id="matrix" class="matrix" role="grid" aria-label="16 step pitch matrix"></div>
+      </div>
+      <div id="step-tools" class="step-tools" aria-label="Step articulation"></div>
+      <div class="scope-wrap">
+        <canvas id="scope" width="1200" height="230" aria-label="Rendered bassline waveform"></canvas>
+        <span class="scope-label">AUDITION / EXPORT BUFFER</span>
+      </div>
+      <p class="hint">tap a pitch to place or clear a note. accent adds weight. slide bends into the next note.</p>
+    </section>
+
+    <aside class="rack" aria-label="Sound controls">
+      <section class="jobs">
+        <span class="eyebrow">JOBS</span>
+        <div class="job-buttons">
+          <button data-preset="halftime weight">HALFTIME<br><small>long / low</small></button>
+          <button data-preset="garage skip">GARAGE<br><small>shuffle / skip</small></button>
+          <button data-preset="dnb teeth">DNB<br><small>short / serrated</small></button>
+        </div>
+      </section>
+
+      <details open>
+        <summary>TONAL FRAME <span>material</span></summary>
+        <div class="fields three">
+          <label>ROOT<select id="root"></select></label>
+          <label>MODE<select id="mode"><option value="minor">minor</option><option value="phrygian">phrygian</option><option value="dorian">dorian</option></select></label>
+          <label>REGISTER<select id="octave"><option value="0">sub</option><option value="1">low</option><option value="2">mid</option></select></label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>VOICE <span>material</span></summary>
+        <div class="sliders">
+          <label><span>BODY <output id="body-out"></output></span><input id="body" type="range" min="0" max="100"></label>
+          <label><span>BITE <output id="bite-out"></output></span><input id="bite" type="range" min="0" max="100"></label>
+          <label><span>DECAY <output id="decay-out"></output></span><input id="decay" type="range" min="0" max="100"></label>
+          <label><span>DRIVE <output id="drive-out"></output></span><input id="drive" type="range" min="0" max="100"></label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>ECHO CHAMBER <span>material</span></summary>
+        <div class="sliders">
+          <label><span>SPACE <output id="space-out"></output></span><input id="space" type="range" min="0" max="70"></label>
+          <label><span>FEEDBACK <output id="feedback-out"></output></span><input id="feedback" type="range" min="0" max="80"></label>
+        </div>
+      </details>
+
+      <details>
+        <summary>TRANSPORT <span>ui</span></summary>
+        <div class="fields three">
+          <label>BPM<input id="bpm" type="number" min="70" max="190"></label>
+          <label>SWING<input id="swing" type="number" min="50" max="75"></label>
+          <label>STEPS<select id="length"><option>4</option><option>8</option><option>12</option><option selected>16</option></select></label>
+        </div>
+      </details>
+
+      <section class="export-row">
+        <button id="export" class="export">EXPORT WAV</button>
+        <button id="recipe">RECIPE</button>
+        <span id="export-status" aria-live="polite">44.1K / 16-BIT / STEREO</span>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

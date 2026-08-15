@@ -1,0 +1,15 @@
+{
+  "name": "gravewire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "qa": "node scripts/browser-qa.mjs",
+    "validate:wav": "node scripts/validate-wav.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

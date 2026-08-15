@@ -14,6 +14,7 @@
     <div class="transport">
       <button id="play" class="play">▶ PLAY</button>
       <button id="stop">■</button>
+      <label class="tempo-quick"><span>BPM</span><input id="bpm" type="number" min="70" max="190" inputmode="numeric"></label>
       <span id="status" aria-live="polite">READY</span>
     </div>
   </header>
@@ -77,8 +78,7 @@
 
       <details>
         <summary>TRANSPORT <span>ui</span></summary>
-        <div class="fields three">
-          <label>BPM<input id="bpm" type="number" min="70" max="190"></label>
+        <div class="fields two">
           <label>SWING<input id="swing" type="number" min="50" max="75"></label>
           <label>STEPS<select id="length"><option>4</option><option>8</option><option>12</option><option selected>16</option></select></label>
         </div>
